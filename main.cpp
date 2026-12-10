@@ -201,7 +201,55 @@ void create_station()
 
 void add_day()
 {
-    // TODO: Member 3
+    int id;
+    cout << "Enter station ID: ";
+    cin >> id;
+
+    for (int i = 0; i < station_count; i++)
+    {
+        if (stations[i].id == id)
+        {
+            if (stations[i].day_count >= MAX_DAYS)
+            {
+                cout << "Station is full.\n";
+                PAUSE;
+                return;
+            }
+
+            for (int j = 0; j < NUM_READINGS; j++)
+            {
+                if (j == TEMP)
+                    cout << "Enter temperature: ";
+                else if (j == HUMIDITY)
+                    cout << "Enter humidity: ";
+                else if (j == WIND)
+                    cout << "Enter wind speed: ";
+                else if (j == CLOUD)
+                    cout << "Enter cloud cover: ";
+
+                cin >> stations[i].readings[stations[i].day_count][j];
+
+                while (stations[i].readings[stations[i].day_count][j] < MIN_READING[j] ||
+                       stations[i].readings[stations[i].day_count][j] > MAX_READING[j])
+                {
+                    cout << "Invalid reading. Enter a value from " << MIN_READING[j]
+                         << " to " << MAX_READING[j] << ": ";
+                    cin >> stations[i].readings[stations[i].day_count][j];
+                }
+            }
+
+            classify(&stations[i].comfort[stations[i].day_count],
+                     &stations[i].condition[stations[i].day_count],
+                     stations[i].readings[stations[i].day_count], NUM_READINGS);
+
+            stations[i].day_count++;
+            PAUSE;
+            return;
+        }
+    }
+
+    cout << "Station not found.\n";
+ 
     PAUSE;
 }
 
