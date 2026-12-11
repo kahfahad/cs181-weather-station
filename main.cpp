@@ -281,13 +281,60 @@ void add_day()
 
 void display_stations()
 {
-    // TODO: Member 4
-    PAUSE;
+   if (station_count == 0)
+   {
+     cout << "No stations available to display.\n";
+     PAUSE;
+     return;
+   }
+   cout << "\n========== All Stations ==========\n"; 
+
+   for (int i = 0; i < station_count; i++)
+   {
+     int last_day = stations[i].day_count - 1;
+     cout << "ID: " << stations[i].id
+     << " | City: " << stations[i].city
+     << " | Days Recorded: " << stations[i].day_count
+     << " | Latest Comfort: " << stations[i].comfort[last_day]
+     << " | Latest Condition: " << stations[i].condition[last_day] << "\n";
+   }
+   cout << "==============================\n"; 
+   PAUSE; 
 }
 
 void display_station()
 {
-    // TODO: Member 5
+   int target_id;
+   cout << "Enter station ID: ";
+   cin >> target_id;
+   
+   int index = -1;
+   for (int i = 0; i < station_count; i++)
+   {
+     if (stations[i].id == target_id) 
+        { index = i;
+          break; }
+   }
+
+   if (index == -1)
+      { cout << "Station not found.\n";
+        PAUSE;
+        return; }
+
+   cout << "\n--- Station Details ---\n"; 
+   cout << "Station ID: " << stations[index].id << "\n";
+   cout << "City: " << stations[index].city << "\n";
+   cout << "Recorded Days (" << stations[index].day_count << "):\n";
+
+   for (int d = 0; d < stations[index].day_count; d++)
+    {
+      cout << "Day " << (d + 1) << ": " << "Temp = " << stations[index].readings[d][TEMP] << " C," << endl;  
+      cout << "Humidity = " << stations[index].readings[d][HUMIDITY] << " %, " << endl; 
+      cout << "Wind = " << stations[index].readings[d][WIND] << " km/h, " << endl;
+      cout << "Cloud = " << stations[index].readings[d][CLOUD] << " %, " << endl; 
+      cout << "Comfort = " << stations[index].comfort[d] << ", " << endl; 
+      cout << "Condition = " << stations[index].condition[d] << "\n";
+    }
     PAUSE;
 }
 
