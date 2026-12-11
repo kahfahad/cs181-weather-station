@@ -267,8 +267,40 @@ void display_station()
 
 void delete_station()
 {
-    // TODO: Member 6
+
+    int id;
+    cout << "Enter station ID to delete: ";
+    cin >> id;
+
+    int index = -1;
+
+    for (int i = 0; i < station_count; i++)
+    {
+        if (stations[i].id == id)
+        {
+            index = i;
+            break;
+        }
+    }
+
+    if (index == -1)
+    {
+        cout << "Station not found!" << endl;
+    }
+    else
+    {
+        for (int i = index; i < station_count - 1; i++)
+        {
+            stations[i] = stations[i + 1];
+        }
+
+        station_count--;
+
+        cout << "Station deleted successfully!" << endl;
+    }
+
     PAUSE;
+
 }
 
 void save_stations()
