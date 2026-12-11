@@ -188,10 +188,36 @@ void main_menu()
 
 // === PROJECT FUNCTIONS (PART 2) ===
 
+
 void classify(float *comfort, char *condition, float readings[], int num_readings)
 {
-    // TODO: Member 1
+    *comfort = 100;
+
+    if (readings[TEMP] >= IDEAL_TEMP)
+        *comfort = *comfort - (readings[TEMP] - IDEAL_TEMP);
+    else
+        *comfort = *comfort - (IDEAL_TEMP - readings[TEMP]);
+
+    *comfort = *comfort - readings[WIND] / 2;
+
+    if (readings[HUMIDITY] > HUMID_LIMIT)
+        *comfort = *comfort - (readings[HUMIDITY] - HUMID_LIMIT);
+
+    if (*comfort < 0)
+        *comfort = 0;
+
+    if (readings[TEMP] < EXTREME_LOW || readings[TEMP] > EXTREME_HIGH)
+        *condition = 'X';
+    else if (readings[WIND] > WINDY_LIMIT)
+        *condition = 'W';
+    else if (readings[CLOUD] > RAIN_CLOUD && readings[HUMIDITY] > RAIN_HUMIDITY)
+        *condition = 'R';
+    else if (readings[CLOUD] > CLOUDY_LIMIT)
+        *condition = 'C';
+    else
+        *condition = 'S';
 }
+
 
 void create_station()
 {
