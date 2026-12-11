@@ -217,14 +217,95 @@ void classify(float *comfort, char *condition, float readings[], int num_reading
     else
         *condition = 'S';
 }
-
+//-------------------------------------------------------------------------------
 
 void create_station()
+{     
+  if (station_count >= MAX_STATIONS)
 {
-    // TODO: Member 2
+    cout << "Maximum number of stations reached. Cannot add another station." << endl;
     PAUSE;
+    return;
 }
 
+  Station s ;
+  int id ;
+
+  while (true)
+{
+    while (true)
+    {
+       cout << "Enter station ID: ";
+       if (cin >> id)
+        {
+            break;
+        }
+       cout << "Error: please enter a whole number." << endl;
+       cin.clear();
+       cin.ignore(10000, '\n');
+    }
+    bool duplicate = false;
+    for (int i = 0; i < station_count; i++)
+    {
+        if (stations[i].id == id)
+        {
+            duplicate = true;
+            break;
+        }
+    }
+    if (!duplicate)
+    {
+        break;
+    }
+
+    cout << "Error: this ID already exists. Enter a unique ID." << endl;
+}
+
+  s.id = id;
+
+  cin.ignore(10000, '\n');
+  cout << "Enter city name (maximum 49 letters ) : ";
+  cin.getline(s.city, MAX_NAME_LENGTH);
+  if (cin.fail()) 
+  {
+     cin.clear();
+     cin.ignore(10000, '\n');
+  }
+
+  cout << "Enter the readings of day 1:" << endl;
+  const char *names[NUM_READINGS] = 
+    {
+    "Temperature (C)",
+    "Humidity (%)",
+    "Wind speed (km/h)",
+    "Cloud cover (%)"
+    };
+
+  for (int i = 0; i < NUM_READINGS; i++)
+  {
+     while (true)
+    {
+        cout << names[i] << " [" << MIN_READING[i] << " to " << MAX_READING[i] << "]: ";
+        if (cin >> s.readings[0][i] && s.readings[0][i] >= MIN_READING[i] && s.readings[0][i] <= MAX_READING[i])
+        {
+            break;
+        }
+        cout << "Error: value must be a number between " << MIN_READING[i] << " and " << MAX_READING[i] << "." << endl;
+        cin.clear();
+        cin.ignore(10000, '\n');
+    }
+  }
+
+  classify(&s.comfort[0], &s.condition[0], s.readings[0], NUM_READINGS);
+  s.day_count = 1;
+
+  stations[station_count] = s;
+  station_count++;
+  cout << "Station created successfully." << endl;
+
+    PAUSE;
+}
+//-------------------------------------------------------------------------------
 void add_day()
 {
     int id;
@@ -278,7 +359,7 @@ void add_day()
  
     PAUSE;
 }
-
+//-------------------------------------------------------------------------------
 void display_stations()
 {
    if (station_count == 0)
@@ -337,7 +418,7 @@ void display_station()
     }
     PAUSE;
 }
-
+//-------------------------------------------------------------------------------
 void delete_station()
 {
 
@@ -375,7 +456,7 @@ void delete_station()
     PAUSE;
 
 }
-
+//-------------------------------------------------------------------------------
 void save_stations()
 {
     ofstream outFile("stations.dat", ios::binary);
